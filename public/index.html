@@ -7,17 +7,97 @@
 <style>
 body {
   margin:0;
-  font-family: Arial, sans-serif;
-  background: #FFD93D;
+  font-family: 'Arial', sans-serif;
+  background: radial-gradient(circle at top, #ffe066, #ffcc00);
   overflow:hidden;
   color:#111;
 }
 
+/* NAV */
+.nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+  z-index:10;
+}
+
+.nav a {
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:140px 20px 80px;
+}
+
+.hero h1 {
+  font-size:120px;
+  margin:0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1);}
+  50% { transform: scale(1.1);}
+  100% { transform: scale(1);}
+}
+
+.hero h2 {
+  font-size:28px;
+  opacity:0.8;
+}
+
+.stats {
+  margin-top:20px;
+  font-size:18px;
+}
+
+/* GLASS CARDS */
+.section {
+  display:flex;
+  justify-content:center;
+  padding:40px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border-radius:20px;
+  padding:40px;
+  max-width:600px;
+  width:100%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+/* BUTTON */
+.btn {
+  background:black;
+  color:white;
+  padding:12px 24px;
+  border-radius:10px;
+  cursor:pointer;
+  display:inline-block;
+  margin-top:15px;
+  transition:0.2s;
+}
+
+.btn:hover {
+  transform:scale(1.1);
+}
+
+/* FLOATING EMOJIS */
 .emoji {
   position:absolute;
-  font-size:24px;
-  animation: float 10s linear infinite;
-  opacity:0.6;
+  font-size:20px;
+  opacity:0.5;
+  animation: float linear infinite;
 }
 
 @keyframes float {
@@ -25,20 +105,7 @@ body {
   to {transform: translateY(-10vh);}
 }
 
-.hero {
-  text-align:center;
-  padding:100px 20px;
-}
-
-.hero h1 {
-  font-size:80px;
-}
-
-.stats {
-  font-size:20px;
-  margin-top:20px;
-}
-
+/* EXPLOSION */
 .explosion {
   position:absolute;
   font-size:40px;
@@ -52,69 +119,65 @@ body {
   }
 }
 
-.section {
-  padding:60px 20px;
-  text-align:center;
-}
-
-a {
-  color:black;
-  font-weight:bold;
-}
 </style>
 </head>
 
 <body>
+
+<div class="nav">
+  <div>😂</div>
+  <div>
+    <a href="https://dexscreener.com/ethereum/0xf7ae005d4f27ec3aab90d9041288c5728ac35821" target="_blank">DEX</a>
+    <a href="https://x.com/laughemojieth" target="_blank">X</a>
+    <a href="https://t.me/laughingemojiETH" target="_blank">Telegram</a>
+  </div>
+</div>
 
 <div class="hero">
   <h1>😂</h1>
   <h2>THE INTERNET'S FINAL FORM</h2>
 
   <div class="stats">
-    Price: <span id="price">Loading...</span><br>
+    Price: <span id="price">Loading...</span> |
     Holders: <span id="holders">117</span>
   </div>
-
-  <br>
-  <a href="https://dexscreener.com/ethereum/0xf7ae005d4f27ec3aab90d9041288c5728ac35821" target="_blank">DEX</a> |
-  <a href="https://x.com/laughemojieth" target="_blank">X</a> |
-  <a href="https://t.me/laughingemojiETH" target="_blank">Telegram</a>
 </div>
 
 <div class="section">
-  <h2>📜 LORE</h2>
-  <p>
-  Before crypto… before memes… there was 😂.<br><br>
-  The most used emoji in internet history.<br>
-  The universal signal of chaos, irony, and peak humor.<br><br>
-  Now… it’s on Ethereum.
-  </p>
+  <div class="card">
+    <h2>📜 Lore</h2>
+    <p>
+      The most used emoji in internet history.<br><br>
+      Billions of messages. Infinite laughs.<br><br>
+      Now... it's money.
+    </p>
+  </div>
 </div>
 
 <div class="section">
-  <h2>🚀 TOKENOMICS</h2>
-  <p>
-  Supply: 1,000,000,000<br>
-  Contract: 0x5555532f0dA9A0c251320b3175cAe5509Cdfc485<br>
-  Chain: Ethereum
-  </p>
+  <div class="card">
+    <h2>🚀 Tokenomics</h2>
+    <p>
+      Supply: 1,000,000,000<br>
+      Contract:<br>
+      0x5555532f0dA9A0c251320b3175cAe5509Cdfc485
+    </p>
+  </div>
 </div>
 
 <div class="section">
-  <h2>📈 WHY 😂</h2>
-  <p>
-  • Most recognizable symbol on Earth<br>
-  • Language independent<br>
-  • Already viral for 10+ years<br><br>
-  No roadmap. Just vibes.
-  </p>
+  <div class="card">
+    <h2>📈 Why 😂</h2>
+    <p>
+      Universal language.<br>
+      No explanation needed.<br>
+      Pure viral energy.<br><br>
+      No roadmap. Just vibes.
+    </p>
+  </div>
 </div>
 
 <script type="module">
-
-/* =========================
-   🔥 FIREBASE SETUP
-========================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
@@ -122,7 +185,7 @@ import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebase
 const firebaseConfig = {
   apiKey: "AIzaSyDHv2VuR9bX-gltgg_mmWVoIWm44lsmSZY",
   authDomain: "laughemojieth.firebaseapp.com",
-  databaseURL: "https://laughemojieth-default-rtdb.firebaseio.com/", // 🔥 ADD THIS IN FIREBASE IF DIFFERENT
+  databaseURL: "https://laughemojieth-default-rtdb.firebaseio.com/",
   projectId: "laughemojieth",
   storageBucket: "laughemojieth.firebasestorage.app",
   messagingSenderId: "920348152805",
@@ -133,11 +196,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-/* =========================
-   😂 FLOATING BACKGROUND
-========================= */
-
-for(let i=0;i<60;i++){
+/* FLOATING BACKGROUND */
+for(let i=0;i<80;i++){
   let e = document.createElement("div");
   e.className="emoji";
   e.innerText="😂";
@@ -146,10 +206,7 @@ for(let i=0;i<60;i++){
   document.body.appendChild(e);
 }
 
-/* =========================
-   💥 EXPLOSION FUNCTION
-========================= */
-
+/* EXPLOSION */
 function explode(x,y,count=10){
   for(let i=0;i<count;i++){
     let boom = document.createElement("div");
@@ -162,26 +219,19 @@ function explode(x,y,count=10){
   }
 }
 
-/* CLICK EXPLOSION */
 document.addEventListener("click",(e)=>{
-  explode(e.clientX,e.clientY,8);
+  explode(e.clientX,e.clientY,10);
 });
 
-/* =========================
-   🌐 GLOBAL SPAM (FIREBASE)
-========================= */
-
+/* GLOBAL SPAM */
 const spamRef = ref(db, "spam");
 
 onValue(spamRef, (snap)=>{
   if(!snap.val()) return;
-  explode(window.innerWidth/2, window.innerHeight/2, 40);
+  explode(window.innerWidth/2, window.innerHeight/2, 50);
 });
 
-/* =========================
-   📈 LIVE DATA + BUY DETECTION
-========================= */
-
+/* DATA + BUY DETECTION */
 let lastBuys = 0;
 
 async function loadData(){
@@ -189,14 +239,13 @@ async function loadData(){
     const res = await fetch("https://api.dexscreener.com/latest/dex/pairs/ethereum/0xf7ae005d4f27ec3aab90d9041288c5728ac35821");
     const data = await res.json();
 
-    const price = data.pair.priceUsd;
-    document.getElementById("price").innerText = "$"+Number(price).toFixed(6);
+    document.getElementById("price").innerText =
+      "$"+Number(data.pair.priceUsd).toFixed(6);
 
     const buys = data.pair.txns.m5.buys;
 
-    /* 🚨 BUY DETECTED */
-    if(lastBuys !== 0 && buys > lastBuys){
-      triggerGlobalSpam();
+    if(lastBuys && buys > lastBuys){
+      set(spamRef, Date.now());
     }
 
     lastBuys = buys;
@@ -208,14 +257,6 @@ async function loadData(){
 
 setInterval(loadData, 4000);
 loadData();
-
-/* =========================
-   🚀 TRIGGER GLOBAL SPAM
-========================= */
-
-function triggerGlobalSpam(){
-  set(spamRef, Date.now());
-}
 
 </script>
 
