@@ -13,7 +13,6 @@ body {
   color:#111;
 }
 
-/* Floating emoji background */
 .emoji {
   position:absolute;
   font-size:24px;
@@ -26,7 +25,6 @@ body {
   to {transform: translateY(-10vh);}
 }
 
-/* Hero */
 .hero {
   text-align:center;
   padding:100px 20px;
@@ -41,21 +39,19 @@ body {
   margin-top:20px;
 }
 
-/* Explosion emoji */
 .explosion {
   position:absolute;
   font-size:40px;
-  animation: explode 0.5s ease-out forwards;
+  animation: explode 0.6s ease-out forwards;
 }
 
 @keyframes explode {
   to {
-    transform: scale(2);
+    transform: scale(2.5);
     opacity:0;
   }
 }
 
-/* Sections */
 .section {
   padding:60px 20px;
   text-align:center;
@@ -76,7 +72,7 @@ a {
 
   <div class="stats">
     Price: <span id="price">Loading...</span><br>
-    Holders: <span id="holders">Loading...</span>
+    Holders: <span id="holders">117</span>
   </div>
 
   <br>
@@ -114,10 +110,34 @@ a {
   </p>
 </div>
 
-<script>
+<script type="module">
 
-/* FLOATING EMOJIS */
-for(let i=0;i<50;i++){
+/* =========================
+   🔥 FIREBASE SETUP
+========================= */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHv2VuR9bX-gltgg_mmWVoIWm44lsmSZY",
+  authDomain: "laughemojieth.firebaseapp.com",
+  databaseURL: "https://laughemojieth-default-rtdb.firebaseio.com/", // 🔥 ADD THIS IN FIREBASE IF DIFFERENT
+  projectId: "laughemojieth",
+  storageBucket: "laughemojieth.firebasestorage.app",
+  messagingSenderId: "920348152805",
+  appId: "1:920348152805:web:8ad993a81e4488f454950c",
+  measurementId: "G-M9P4VN88HE"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* =========================
+   😂 FLOATING BACKGROUND
+========================= */
+
+for(let i=0;i<60;i++){
   let e = document.createElement("div");
   e.className="emoji";
   e.innerText="😂";
@@ -126,34 +146,76 @@ for(let i=0;i<50;i++){
   document.body.appendChild(e);
 }
 
-/* CLICK EXPLOSION */
-document.addEventListener("click", (e)=>{
-  let boom = document.createElement("div");
-  boom.className="explosion";
-  boom.innerText="😂";
-  boom.style.left=e.clientX+"px";
-  boom.style.top=e.clientY+"px";
-  document.body.appendChild(boom);
+/* =========================
+   💥 EXPLOSION FUNCTION
+========================= */
 
-  setTimeout(()=>boom.remove(),500);
+function explode(x,y,count=10){
+  for(let i=0;i<count;i++){
+    let boom = document.createElement("div");
+    boom.className="explosion";
+    boom.innerText="😂";
+    boom.style.left = x + (Math.random()*100-50) + "px";
+    boom.style.top = y + (Math.random()*100-50) + "px";
+    document.body.appendChild(boom);
+    setTimeout(()=>boom.remove(),600);
+  }
+}
+
+/* CLICK EXPLOSION */
+document.addEventListener("click",(e)=>{
+  explode(e.clientX,e.clientY,8);
 });
 
-/* LIVE DATA (DEXSCREENER API) */
+/* =========================
+   🌐 GLOBAL SPAM (FIREBASE)
+========================= */
+
+const spamRef = ref(db, "spam");
+
+onValue(spamRef, (snap)=>{
+  if(!snap.val()) return;
+  explode(window.innerWidth/2, window.innerHeight/2, 40);
+});
+
+/* =========================
+   📈 LIVE DATA + BUY DETECTION
+========================= */
+
+let lastBuys = 0;
+
 async function loadData(){
   try{
     const res = await fetch("https://api.dexscreener.com/latest/dex/pairs/ethereum/0xf7ae005d4f27ec3aab90d9041288c5728ac35821");
     const data = await res.json();
 
-    document.getElementById("price").innerText = "$"+Number(data.pair.priceUsd).toFixed(6);
+    const price = data.pair.priceUsd;
+    document.getElementById("price").innerText = "$"+Number(price).toFixed(6);
+
+    const buys = data.pair.txns.m5.buys;
+
+    /* 🚨 BUY DETECTED */
+    if(lastBuys !== 0 && buys > lastBuys){
+      triggerGlobalSpam();
+    }
+
+    lastBuys = buys;
+
   }catch(e){
     document.getElementById("price").innerText = "N/A";
   }
-
-  /* HOLDERS (manual or API later) */
-  document.getElementById("holders").innerText = "117";
 }
 
+setInterval(loadData, 4000);
 loadData();
+
+/* =========================
+   🚀 TRIGGER GLOBAL SPAM
+========================= */
+
+function triggerGlobalSpam(){
+  set(spamRef, Date.now());
+}
 
 </script>
 
