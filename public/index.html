@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>😂 Laughing Emoji Token</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: #FFD93D;
+  overflow:hidden;
+  color:#111;
+}
+
+/* Floating emoji background */
+.emoji {
+  position:absolute;
+  font-size:24px;
+  animation: float 10s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+/* Hero */
+.hero {
+  text-align:center;
+  padding:100px 20px;
+}
+
+.hero h1 {
+  font-size:80px;
+}
+
+.stats {
+  font-size:20px;
+  margin-top:20px;
+}
+
+/* Explosion emoji */
+.explosion {
+  position:absolute;
+  font-size:40px;
+  animation: explode 0.5s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: scale(2);
+    opacity:0;
+  }
+}
+
+/* Sections */
+.section {
+  padding:60px 20px;
+  text-align:center;
+}
+
+a {
+  color:black;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>😂</h1>
+  <h2>THE INTERNET'S FINAL FORM</h2>
+
+  <div class="stats">
+    Price: <span id="price">Loading...</span><br>
+    Holders: <span id="holders">Loading...</span>
+  </div>
+
+  <br>
+  <a href="https://dexscreener.com/ethereum/0xf7ae005d4f27ec3aab90d9041288c5728ac35821" target="_blank">DEX</a> |
+  <a href="https://x.com/laughemojieth" target="_blank">X</a> |
+  <a href="https://t.me/laughingemojiETH" target="_blank">Telegram</a>
+</div>
+
+<div class="section">
+  <h2>📜 LORE</h2>
+  <p>
+  Before crypto… before memes… there was 😂.<br><br>
+  The most used emoji in internet history.<br>
+  The universal signal of chaos, irony, and peak humor.<br><br>
+  Now… it’s on Ethereum.
+  </p>
+</div>
+
+<div class="section">
+  <h2>🚀 TOKENOMICS</h2>
+  <p>
+  Supply: 1,000,000,000<br>
+  Contract: 0x5555532f0dA9A0c251320b3175cAe5509Cdfc485<br>
+  Chain: Ethereum
+  </p>
+</div>
+
+<div class="section">
+  <h2>📈 WHY 😂</h2>
+  <p>
+  • Most recognizable symbol on Earth<br>
+  • Language independent<br>
+  • Already viral for 10+ years<br><br>
+  No roadmap. Just vibes.
+  </p>
+</div>
+
+<script>
+
+/* FLOATING EMOJIS */
+for(let i=0;i<50;i++){
+  let e = document.createElement("div");
+  e.className="emoji";
+  e.innerText="😂";
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(5+Math.random()*10)+"s";
+  document.body.appendChild(e);
+}
+
+/* CLICK EXPLOSION */
+document.addEventListener("click", (e)=>{
+  let boom = document.createElement("div");
+  boom.className="explosion";
+  boom.innerText="😂";
+  boom.style.left=e.clientX+"px";
+  boom.style.top=e.clientY+"px";
+  document.body.appendChild(boom);
+
+  setTimeout(()=>boom.remove(),500);
+});
+
+/* LIVE DATA (DEXSCREENER API) */
+async function loadData(){
+  try{
+    const res = await fetch("https://api.dexscreener.com/latest/dex/pairs/ethereum/0xf7ae005d4f27ec3aab90d9041288c5728ac35821");
+    const data = await res.json();
+
+    document.getElementById("price").innerText = "$"+Number(data.pair.priceUsd).toFixed(6);
+  }catch(e){
+    document.getElementById("price").innerText = "N/A";
+  }
+
+  /* HOLDERS (manual or API later) */
+  document.getElementById("holders").innerText = "117";
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
